@@ -3,197 +3,167 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mohammed Fazil Moudood Khan | Portfolio</title>
+    <title>Mohammed Fazil Moudood Khan | CS Research & AI Portfolio</title>
     <style>
         :root {
-            --bg-color: #0b0f19;
-            --card-bg: #111827;
-            --text-main: #f3f4f6;
-            --text-muted: #9ca3af;
-            --accent: #3b82f6;
-            --accent-hover: #2563eb;
-            --border: #1f2937;
-        }
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            --bg-color: #0d1117;
+            --card-bg: #161b22;
+            --text-main: #c9d1d9;
+            --text-heading: #ffffff;
+            --accent: #58a6ff;
+            --border: #30363d;
         }
         body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
             background-color: var(--bg-color);
             color: var(--text-main);
+            margin: 0;
+            padding: 0;
             line-height: 1.6;
-            padding: 2rem 1rem;
         }
         .container {
-            max-width: 800px;
+            max-width: 900px;
             margin: 0 auto;
+            padding: 40px 20px;
         }
         header {
-            margin-bottom: 3rem;
-        }
-        .tag {
-            font-size: 0.85rem;
-            color: var(--text-muted);
-            margin-bottom: 1rem;
-            display: inline-block;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 30px;
+            margin-bottom: 40px;
         }
         h1 {
-            font-size: 2.5rem;
-            font-weight: 800;
-            letter-spacing: -0.025em;
-            margin-bottom: 1rem;
+            color: var(--text-heading);
+            font-size: 2.2rem;
+            margin-bottom: 10px;
         }
-        h1 span {
-            color: var(--accent);
-        }
-        .bio {
+        .subtitle {
             font-size: 1.1rem;
-            color: var(--text-muted);
-            margin-bottom: 1.5rem;
+            color: #8b949e;
+            margin-bottom: 20px;
         }
-        .btn-group {
-            display: flex;
-            gap: 1rem;
-            margin-bottom: 2rem;
-        }
-        .btn {
-            background-color: var(--accent);
-            color: white;
-            padding: 0.75rem 1.5rem;
-            border-radius: 6px;
+        .links a {
+            display: inline-block;
+            color: var(--accent);
             text-decoration: none;
-            font-weight: 600;
-            font-size: 0.95rem;
+            border: 1px solid var(--border);
+            padding: 8px 16px;
+            border-radius: 6px;
+            margin-right: 10px;
+            margin-bottom: 10px;
+            font-weight: 500;
             transition: background 0.2s;
         }
-        .btn:hover {
-            background-color: var(--accent-hover);
-        }
-        .btn-outline {
-            background-color: transparent;
-            border: 1px solid var(--border);
-            color: var(--text-main);
-        }
-        .btn-outline:hover {
-            background-color: var(--border);
-        }
-        section {
-            margin-bottom: 3rem;
+        .links a:hover {
+            background-color: var(--card-bg);
+            border-color: var(--accent);
         }
         h2 {
+            color: var(--text-heading);
             font-size: 1.5rem;
-            border-bottom: 1px solid var(--border);
-            padding-bottom: 0.5rem;
-            margin-bottom: 1.5rem;
+            margin-bottom: 20px;
         }
-        .project-card {
+        .project-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+        }
+        .card {
             background-color: var(--card-bg);
             border: 1px solid var(--border);
             border-radius: 8px;
-            padding: 1.5rem;
-            margin-bottom: 1.25rem;
-            transition: transform 0.2s;
+            padding: 24px;
         }
-        .project-card:hover {
+        .card h3 {
+            color: var(--text-heading);
+            margin-top: 0;
+            margin-bottom: 8px;
+            font-size: 1.25rem;
+        }
+        .tech-stack {
+            font-size: 0.85rem;
+            color: var(--accent);
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+        .card p {
+            margin-bottom: 16px;
+            font-size: 0.95rem;
+        }
+        .repo-btn {
+            display: inline-block;
+            background-color: #21262d;
+            color: var(--text-heading);
+            text-decoration: none;
+            padding: 8px 14px;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            border: 1px solid var(--border);
+            transition: 0.2s;
+        }
+        .repo-btn:hover {
+            background-color: var(--accent);
+            color: #0d1117;
             border-color: var(--accent);
         }
-        .project-card h3 {
-            font-size: 1.2rem;
-            margin-bottom: 0.5rem;
-        }
-        .project-card p {
-            color: var(--text-muted);
-            font-size: 0.95rem;
-            margin-bottom: 1rem;
-        }
-        .tech-tags {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.5rem;
-        }
-        .tech-tag {
-            font-size: 0.75rem;
-            background: rgba(59, 130, 246, 0.1);
-            color: var(--accent);
-            padding: 0.25rem 0.5rem;
-            border-radius: 4px;
-            font-weight: 500;
-        }
-        .meta-info {
-            font-size: 0.85rem;
-            color: var(--text-muted);
-            display: flex;
-            flex-direction: column;
-            gap: 0.3rem;
+        footer {
+            margin-top: 60px;
+            padding-top: 20px;
             border-top: 1px solid var(--border);
-            padding-top: 1.5rem;
+            text-align: center;
+            font-size: 0.9rem;
+            color: #8b949e;
         }
     </style>
 </head>
 <body>
     <div class="container">
         <header>
-            <div class="tag">Computer Science Graduate (2026) · Hyderabad, India</div>
-            <h1>I build <span>intelligent software</span> & AI systems.</h1>
-            <p class="bio">I'm Mohammed Fazil Moudood Khan — a computer science graduate focused on computer vision, AI-driven workflows, and autonomous systems.</p>
-            <div class="btn-group">
-                <a href="#projects" class="btn">View My Projects</a>
-                <a href="mailto:iamfazilkhan.1@gmail.com" class="btn btn-outline">Contact Me</a>
+            <h1>Mohammed Fazil Moudood Khan</h1>
+            <p class="subtitle">B.Sc. Computer Science Graduate (2026) | AI, Computer Vision & Autonomous Systems</p>
+            <div class="links">
+                <a href="https://github.com/iamfazilkhan1-oss" target="_blank">GitHub Profile</a>
+                <a href="mailto:iamfazilkhan.1@gmail.com">Email Me</a>
             </div>
         </header>
 
-        <section id="projects">
-            <h2>Featured Projects</h2>
-            
-            <div class="project-card">
-                <h3>AI-Driven Environmental Monitoring System</h3>
-                <p>An intelligent computer vision pipeline built using Python and OpenCV to ingest multi-spectral imagery, track ecological resources, and deploy custom CNNs for automated anomaly detection.</p>
-                <div class="tech-tags">
-                    <span class="tech-tag">Python</span>
-                    <span class="tech-tag">OpenCV</span>
-                    <span class="tech-tag">CNNs</span>
-                </div>
-            </div>
-
-            <div class="project-card">
-                <h3>Intelligent Document Processing & Workflow Assistant</h3>
-                <p>An automated AI agent built with LangChain and Large Language Models (LLMs) to extract, structure, and analyze unstructured documents using vector embeddings and semantic search.</p>
-                <div class="tech-tags">
-                    <span class="tech-tag">Python</span>
-                    <span class="tech-tag">LangChain</span>
-                    <span class="tech-tag">LLMs</span>
-                </div>
-            </div>
-
-            <div class="project-card">
-                <h3>Autonomous Obstacle-Avoidance Robotic Vehicle</h3>
-                <p>An embedded mobile system engineered with ultrasonic sensor arrays and path-correction logic to detect and evade physical barriers dynamically in real-time.</p>
-                <div class="tech-tags">
-                    <span class="tech-tag">Embedded C/C++</span>
-                    <span class="tech-tag">Sensors</span>
-                    <span class="tech-tag">Hardware Integration</span>
-                </div>
-            </div>
-        </section>
-
         <section>
-            <h2>Certifications & Background</h2>
-            <div class="project-card">
-                <h3>Cyber Security and Privacy — IIT Madras (NPTEL)</h3>
-                <p>Rigorous 12-week national proctored certification focusing on secure computing foundations and data privacy standards.</p>
-                <div class="tech-tags">
-                    <span class="tech-tag">IELTS 6.5</span>
-                    <span class="tech-tag">St. Joseph's Degree & PG College</span>
+            <h2>Technical & Research Projects</h2>
+            <div class="project-grid">
+                
+                <div class="card">
+                    <h3>AI-Driven Automated Environmental Monitoring System</h3>
+                    <div class="tech-stack">Python • OpenCV • Convolutional Neural Networks (CNNs)</div>
+                    <p>Intelligent computer vision pipeline engineered to ingest and analyze multi-spectral image datasets for automated ecological and marine resource tracking, flagging anomalies and outputting structured logs.</p>
+                    <a class="repo-btn" href="https://github.com/iamfazilkhan1-oss/environmental-monitoring-vision" target="_blank">View Code & Documentation →</a>
                 </div>
+
+                <div class="card">
+                    <h3>Intelligent Document Processing & Data Workflow Assistant</h3>
+                    <div class="tech-stack">Python • LangChain • LLMs • Vector Embeddings</div>
+                    <p>Automated AI agent designed to parse unstructured documents, generate semantic vector embeddings, and streamline information retrieval and summarization pipelines.</p>
+                    <a class="repo-btn" href="https://github.com/iamfazilkhan1-oss/llm-document-workflow" target="_blank">View Code & Documentation →</a>
+                </div>
+
+                <div class="card">
+                    <h3>Autonomous Obstacle-Avoidance Robotic Vehicle</h3>
+                    <div class="tech-stack">Embedded C/C++ • Ultrasonic Sensors • Microcontrollers</div>
+                    <p>Hardware-software integrated mobile robotic system equipped with ultrasonic sensor arrays and real-time path-correction logic to detect and evade physical barriers autonomously.</p>
+                    <a class="repo-btn" href="https://github.com/iamfazilkhan1-oss/autonomous-robotics-system" target="_blank">View Code & Documentation →</a>
+                </div>
+
+                <div class="card">
+                    <h3>Bluetooth-Controlled Multi-Directional Mechanical Wheels System</h3>
+                    <div class="tech-stack">Microcontrollers • Wireless Protocols • Embedded Firmware</div>
+                    <p>Wireless smartphone-operated robotic drive system leveraging UART Bluetooth modules and custom kinematics firmware for fluid, omni-directional mechanical wheel control.</p>
+                    <a class="repo-btn" href="https://github.com/iamfazilkhan1-oss/bluetooth-mechanical-wheels" target="_blank">View Code & Documentation →</a>
+                </div>
+
             </div>
         </section>
 
-        <div class="meta-info">
-            <span>🟢 Open to Graduate Opportunities & Research Initiatives</span>
-            <span>📍 Hyderabad, India · B.Sc. Computer Science (2026)</span>
-        </div>
+        <footer>
+            <p>© 2026 Mohammed Fazil Moudood Khan • Hyderabad, India</p>
+        </footer>
     </div>
 </body>
 </html>
